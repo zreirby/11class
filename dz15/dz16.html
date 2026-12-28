@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Уравнение состояния идеального газа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initMath()"></script>
+  <style>
+    :root {
+      --bg-main: #090a10;
+      --card-bg: rgba(18, 22, 34, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.8);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .task-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .task-header {
+      margin-bottom: 18px;
+    }
+    .task-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .task-text {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .task-image-wrap {
+      text-align: center;
+      margin: 18px 0;
+    }
+    .task-image-wrap img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+    .btn-option.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    .btn-option.incorrect {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+      color: #fda4af !important;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .calc-row label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .calc-input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .calc-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calc-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-check {
+      background: var(--primary-gradient);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-check:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-check:active {
+      transform: translateY(0);
+    }
+
+    .feedback-msg {
+      display: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .feedback-msg.correct {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+    .feedback-msg.incorrect {
+      display: block;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #f87171;
+    }
+
+    .btn-solution-toggle {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-solution-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .solution-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .solution-title {
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .solution-content {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-badge">ДЗ</div>
+      <h1>Уравнение состояния идеального газа</h1>
+      <p>Выберите вариант ответа или введите полученное числовое значение.</p>
+    </div>
+
+    <!-- Задача 1 -->
+    <div class="task-card" id="task-1">
+      <div class="task-header"><span class="task-badge">Задача 1</span></div>
+      <div class="task-text">В баллоне вместимостью $V = 30\text{ л}$ находится азот $\left(M = 28\text{ }\frac{\text{г}}{\text{моль}}\right)$ под давлением $p = 55,4\text{ кПа}$. Если температура азота $t = 7,0\text{ }^\circ\text{C}$, то его масса $m$ в баллоне равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(1, 1, this)">1) 20 г;</button>
+        <button class="btn-option" onclick="handleChoice(1, 2, this)">2) 25 г;</button>
+        <button class="btn-option" onclick="handleChoice(1, 3, this)">3) 30 г;</button>
+        <button class="btn-option" onclick="handleChoice(1, 4, this)">4) 35 г;</button>
+        <button class="btn-option" onclick="handleChoice(1, 5, this)">5) 40 г.</button>
+      </div>
+      <div class="feedback-msg" id="fb-1"></div>
+      <button class="btn-solution-toggle" id="btn-sol-1" onclick="toggleSolution(1)">Показать Решение</button>
+      <div class="solution-box" id="sol-1">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Используя уравнение Клапейрона — Менделеева, найдем массу азота в баллоне:
+          <div class="math-scroll">$$m = \frac{pVM}{RT} = 20\text{ г}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" id="task-2">
+      <div class="task-header"><span class="task-badge">Задача 2</span></div>
+      <div class="task-text">В одном из баллонов содержится углекислый газ $\left(M_{\text{уг}} = 44\text{ }\frac{\text{г}}{\text{моль}}\right)$, в другом — неон $\left(M_{\text{н}} = 20\text{ }\frac{\text{г}}{\text{моль}}\right)$. Если объемы, температуры и давления газов одинаковы, то отношение масс газов $\frac{m_{\text{уг}}}{m_{\text{н}}}$ равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(2, 1, this)">1) 1,1;</button>
+        <button class="btn-option" onclick="handleChoice(2, 2, this)">2) 2,0;</button>
+        <button class="btn-option" onclick="handleChoice(2, 3, this)">3) 2,2;</button>
+        <button class="btn-option" onclick="handleChoice(2, 4, this)">4) 4,4;</button>
+        <button class="btn-option" onclick="handleChoice(2, 5, this)">5) 8,8.</button>
+      </div>
+      <div class="feedback-msg" id="fb-2"></div>
+      <button class="btn-solution-toggle" id="btn-sol-2" onclick="toggleSolution(2)">Показать Решение</button>
+      <div class="solution-box" id="sol-2">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона — Менделеева для двух газов:
+          <div class="math-scroll">$$pV = \frac{m_{\text{уг}}}{M_{\text{уг}}}RT\quad\text{и}\quad pV = \frac{m_{\text{н}}}{M_{\text{н}}}RT.$$</div>
+          Отсюда отношение:
+          <div class="math-scroll">$$\frac{m_{\text{уг}}}{m_{\text{н}}} = 2,2.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" id="task-3">
+      <div class="task-header"><span class="task-badge">Задача 3</span></div>
+      <div class="task-text">В баллоне под давлением $p = 207\text{ кПа}$ при температуре $t = 27\text{ }^\circ\text{C}$ находится идеальный газ ацетилен, используемый при газовой сварке металлов. Если число молекул газа $N = 2,0\cdot 10^{24}$, то вместимость $V$ баллона равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(3, 1, this)">1) 10 л;</button>
+        <button class="btn-option" onclick="handleChoice(3, 2, this)">2) 20 л;</button>
+        <button class="btn-option" onclick="handleChoice(3, 3, this)">3) 40 л;</button>
+        <button class="btn-option" onclick="handleChoice(3, 4, this)">4) 50 л;</button>
+        <button class="btn-option" onclick="handleChoice(3, 5, this)">5) 60 л.</button>
+      </div>
+      <div class="feedback-msg" id="fb-3"></div>
+      <button class="btn-solution-toggle" id="btn-sol-3" onclick="toggleSolution(3)">Показать Решение</button>
+      <div class="solution-box" id="sol-3">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из уравнения состояния идеального газа $pV = NkT$ найдем ответ:
+          <div class="math-scroll">$$V = 40\text{ л}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" id="task-4">
+      <div class="task-header"><span class="task-badge">Задача 4</span></div>
+      <div class="task-text">В сосуде, закрытом подвижным поршнем, находится идеальный газ при нормальном атмосферном давлении $p_1 = 100\text{ кПа}$ и температуре $t_1 = 27\text{ }^\circ\text{C}$. Если газ сжать, уменьшив его объем вдвое, и одновременно нагреть его до температуры $t_2 = 327\text{ }^\circ\text{C}$, то давление $p_2$ газа станет равным:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(4, 1, this)">1) $1,5\cdot 10^5\text{ Па}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 2, this)">2) $2,0\cdot 10^5\text{ Па}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 3, this)">3) $3,0\cdot 10^5\text{ Па}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 4, this)">4) $3,5\cdot 10^5\text{ Па}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 5, this)">5) $4,0\cdot 10^5\text{ Па}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-4"></div>
+      <button class="btn-solution-toggle" id="btn-sol-4" onclick="toggleSolution(4)">Показать Решение</button>
+      <div class="solution-box" id="sol-4">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Начальное давление: $p_1 = 100\text{ кПа} = 10^5\text{ Па}$<br>
+          Начальная температура: $T_1 = 27 + 273 = 300\text{ К}$<br>
+          Конечная температура: $T_2 = 327 + 273 = 600\text{ К}$<br>
+          Изменение объема: $V_2 = \frac{V_1}{2}$ (так как объем уменьшили вдвое)<br><br>
+          <strong>Применим объединенный газовый закон (закон Клапейрона):</strong><br>
+          Масса газа не меняется (сосуд закрыт), поэтому справедливо соотношение:
+          <div class="math-scroll">$$\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2}$$</div>
+          <strong>Выразим конечное давление $p_2$ и вычислим его:</strong>
+          <div class="math-scroll">$$p_2 = p_1 \cdot \frac{V_1}{V_2} \cdot \frac{T_2}{T_1}$$</div>
+          <div class="math-scroll">$$p_2 = 10^5 \cdot 2 \cdot \frac{600}{300} = 10^5 \cdot 2 \cdot 2 = 4,0\cdot 10^5\text{ Па}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" id="task-5">
+      <div class="task-header"><span class="task-badge">Задача 5</span></div>
+      <div class="task-text">В дизельном двигателе в начале такта сжатия температура воздуха $t_1 = 27\text{ }^\circ\text{C}$, давление $p_1 = 100\text{ кПа}$. Если степень сжатия воздуха (отношение объема воздуха в начале такта сжатия к объему воздуха в конце этого такта) возросла в $n = 15$ раз, а давление в конце такта сжатия стало $p_2 = 3,5\text{ МПа}$, то абсолютная температура $T_2$ воздуха в конце такта сжатия достигла значения, равного:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(5, 1, this)">1) 700 К;</button>
+        <button class="btn-option" onclick="handleChoice(5, 2, this)">2) 750 К;</button>
+        <button class="btn-option" onclick="handleChoice(5, 3, this)">3) 800 К;</button>
+        <button class="btn-option" onclick="handleChoice(5, 4, this)">4) 850 К;</button>
+        <button class="btn-option" onclick="handleChoice(5, 5, this)">5) 900 К.</button>
+      </div>
+      <div class="feedback-msg" id="fb-5"></div>
+      <button class="btn-solution-toggle" id="btn-sol-5" onclick="toggleSolution(5)">Показать Решение</button>
+      <div class="solution-box" id="sol-5">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Начальная температура: $T_1 = 27 + 273 = 300\text{ К}$<br>
+          Начальное давление: $p_1 = 100\text{ кПа} = 10^5\text{ Па}$<br>
+          Конечное давление: $p_2 = 3,5\text{ МПа} = 3,5\cdot 10^6\text{ Па}$<br>
+          Степень сжатия: $\frac{V_1}{V_2} = n = 15$<br><br>
+          <strong>Применим объединенный газовый закон:</strong>
+          <div class="math-scroll">$$\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2}$$</div>
+          <strong>Выразим конечную абсолютную температуру $T_2$ и вычислим ее:</strong>
+          <div class="math-scroll">$$T_2 = T_1 \cdot \frac{p_2}{p_1} \cdot \frac{V_2}{V_1}$$</div>
+          Так как $\frac{V_1}{V_2} = 15$, то $\frac{V_2}{V_1} = \frac{1}{15}$. Подставим значения:
+          <div class="math-scroll">$$T_2 = 300 \cdot \frac{3,5\cdot 10^6}{10^5} \cdot \frac{1}{15} = \frac{300}{15} \cdot 35 = 20 \cdot 35 = 700\text{ К}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" id="task-6">
+      <div class="task-header"><span class="task-badge">Задача 6</span></div>
+      <div class="task-text">В баллоне вместимостью $V = 18\text{ л}$ находился идеальный газ при абсолютной температуре $T = 300\text{ К}$. Если при неизменной температуре из баллона вышло число молекул газа $|\Delta N| = 1,0\cdot 10^{23}$, то модуль изменения давления $|\Delta p|$ в баллоне равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(6, 1, this)">1) 18 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(6, 2, this)">2) 23 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(6, 3, this)">3) 28 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(6, 4, this)">4) 30 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(6, 5, this)">5) 35 кПа.</button>
+      </div>
+      <div class="feedback-msg" id="fb-6"></div>
+      <button class="btn-solution-toggle" id="btn-sol-6" onclick="toggleSolution(6)">Показать Решение</button>
+      <div class="solution-box" id="sol-6">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Объем баллона: $V = 18\text{ л} = 18\cdot 10^{-3}\text{ м}^3$<br>
+          Температура: $T = 300\text{ К}$<br>
+          Изменение числа молекул: $|\Delta N| = 1,0\cdot 10^{23}$<br>
+          Постоянная Больцмана: $k \approx 1,38\cdot 10^{-23}\text{ Дж/К}$<br><br>
+          <strong>Запишем основное уравнение МКТ (связь давления с концентрацией молекул):</strong>
+          <div class="math-scroll">$$p = nkT = \frac{N}{V}kT$$</div>
+          <strong>Начальное состояние (до выхода газа):</strong> в баллоне было $N_1$ молекул, и они создавали давление $p_1$:
+          <div class="math-scroll">$$p_1 = \frac{N_1}{V}kT$$</div>
+          <strong>Конечное состояние (после выхода газа):</strong> в баллоне осталось $N_2$ молекул, и давление стало $p_2$. По условию объем баллона $V$ и температура $T$ остались прежними:
+          <div class="math-scroll">$$p_2 = \frac{N_2}{V}kT$$</div>
+          В физике изменение любой величины ($\Delta$) — это разность между ее конечным и начальным значением:
+          <div class="math-scroll">$$\Delta p = p_2 - p_1$$</div>
+          Подставим в эту разность выражения для $p_2$ и $p_1$:
+          <div class="math-scroll">$$\Delta p = \frac{N_2}{V}kT - \frac{N_1}{V}kT$$</div>
+          Вынесем общий множитель $\frac{kT}{V}$ за скобки:
+          <div class="math-scroll">$$\Delta p = \frac{(N_2 - N_1)\cdot k\cdot T}{V}$$</div>
+          Разность $(N_2 - N_1)$ — это и есть изменение числа молекул $\Delta N$:
+          <div class="math-scroll">$$\Delta p = \frac{\Delta N\cdot k\cdot T}{V}$$</div>
+          <div class="math-scroll">$$|\Delta p| = \frac{1,0\cdot 10^{23} \cdot 1,38\cdot 10^{-23} \cdot 300}{18\cdot 10^{-3}} = \frac{1,38 \cdot 300}{18\cdot 10^{-3}} = \frac{414}{0,018} = 23\,000\text{ Па} = 23\text{ кПа}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" id="task-7">
+      <div class="task-header"><span class="task-badge">Задача 7</span></div>
+      <div class="task-text">Баллон содержит сжатый идеальный газ при температуре $t_1 = 47\text{ }^\circ\text{C}$ и давлении $p_1 = 200\text{ кПа}$. Если из баллона будет выпущена часть молекул газа $\alpha = 68\text{ }\%$, а температура понизится до $t_2 = 17\text{ }^\circ\text{C}$, то давление $p_2$ газа в баллоне станет равным:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(7, 1, this)">1) 32 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(7, 2, this)">2) 45 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(7, 3, this)">3) 54 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(7, 4, this)">4) 58 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(7, 5, this)">5) 62 кПа.</button>
+      </div>
+      <div class="feedback-msg" id="fb-7"></div>
+      <button class="btn-solution-toggle" id="btn-sol-7" onclick="toggleSolution(7)">Показать Решение</button>
+      <div class="solution-box" id="sol-7">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Начальная температура: $T_1 = 47 + 273 = 320\text{ К}$<br>
+          Конечная температура: $T_2 = 17 + 273 = 290\text{ К}$<br>
+          Начальное давление: $p_1 = 200\text{ кПа}$<br>
+          Доля вышедшего газа: $\alpha = 68\% = 0,68$<br><br>
+          <strong>Найдем, какая часть молекул (и массы газа) осталась в баллоне:</strong><br>
+          Если вышло 68%, то в баллоне осталось:
+          <div class="math-scroll">$$100\% - 68\% = 32\% \Longrightarrow m_2 = 0,32\,m_1$$</div>
+          <strong>Запишем уравнение Менделеева — Клапейрона для двух состояний:</strong><br>
+          Объем баллона постоянный ($V_1 = V_2 = V$).<br>
+          До выпуска газа: $p_1 V = \frac{m_1}{M}RT_1$<br>
+          После выпуска газа: $p_2 V = \frac{m_2}{M}RT_2$<br><br>
+          <strong>Разделим второе уравнение на первое и выразим $p_2$:</strong>
+          <div class="math-scroll">$$\frac{p_2}{p_1} = \frac{m_2}{m_1}\cdot\frac{T_2}{T_1}$$</div>
+          <div class="math-scroll">$$p_2 = p_1 \cdot 0,32 \cdot \frac{290}{320} = 200 \cdot 0,32 \cdot \frac{29}{32} = 200 \cdot 0,01 \cdot 29 = 58\text{ кПа}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" id="task-8">
+      <div class="task-header"><span class="task-badge">Задача 8</span></div>
+      <div class="task-text">Идеальный газ находился в баллоне под давлением $p_1 = 195\text{ кПа}$. После того как часть газа $\alpha = 40\text{ }\%$ выпустили из баллона, а его температуру понизили на $|\Delta T| = 50\text{ К}$, давление газа в баллоне понизилось до $p_2 = 99\text{ кПа}$. Первоначальная абсолютная температура $T_1$ газа в баллоне была равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(8, 1, this)">1) 273 К;</button>
+        <button class="btn-option" onclick="handleChoice(8, 2, this)">2) 285 К;</button>
+        <button class="btn-option" onclick="handleChoice(8, 3, this)">3) 300 К;</button>
+        <button class="btn-option" onclick="handleChoice(8, 4, this)">4) 325 К;</button>
+        <button class="btn-option" onclick="handleChoice(8, 5, this)">5) 330 К.</button>
+      </div>
+      <div class="feedback-msg" id="fb-8"></div>
+      <button class="btn-solution-toggle" id="btn-sol-8" onclick="toggleSolution(8)">Показать Решение</button>
+      <div class="solution-box" id="sol-8">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано:</strong><br>
+          Начальное давление: $p_1 = 195\text{ кПа}$<br>
+          Конечное давление: $p_2 = 99\text{ кПа}$<br>
+          Доля выпущенного газа: $\alpha = 40\% = 0,4$<br>
+          Оставшаяся доля газа: $m_2 = (1 - 0,4)m_1 = 0,6m_1$<br>
+          Понижение температуры: $T_2 = T_1 - 50$<br><br>
+          <strong>Составим отношение уравнений Менделеева — Клапейрона при постоянном объеме баллона:</strong>
+          <div class="math-scroll">$$\frac{p_2}{p_1} = \frac{m_2}{m_1}\cdot\frac{T_2}{T_1}$$</div>
+          <div class="math-scroll">$$\frac{99}{195} = 0,6 \cdot \frac{T_1 - 50}{T_1}$$</div>
+          <div class="math-scroll">$$11 T_1 = 13 T_1 - 650$$</div>
+          <div class="math-scroll">$$2 T_1 = 650 \Longrightarrow T_1 = 325\text{ К}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" id="task-9">
+      <div class="task-header"><span class="task-badge">Задача 9</span></div>
+      <div class="task-text">Идеальный газ массой $m = 18\text{ г}$ находился при температуре $T_1 = 400\text{ К}$ и занимал объем $V_1 = 4,0\text{ л}$. После понижения температуры газа до $T_2$ плотность газа стала $\rho_2 = 6,0\text{ }\frac{\text{кг}}{\text{м}^3}$. Если масса и давление газа остались прежними, то температура $T_2$ равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(9, 1, this)">1) 273 К;</button>
+        <button class="btn-option" onclick="handleChoice(9, 2, this)">2) 285 К;</button>
+        <button class="btn-option" onclick="handleChoice(9, 3, this)">3) 300 К;</button>
+        <button class="btn-option" onclick="handleChoice(9, 4, this)">4) 320 К;</button>
+        <button class="btn-option" onclick="handleChoice(9, 5, this)">5) 340 К.</button>
+      </div>
+      <div class="feedback-msg" id="fb-9"></div>
+      <button class="btn-solution-toggle" id="btn-sol-9" onclick="toggleSolution(9)">Показать Решение</button>
+      <div class="solution-box" id="sol-9">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Масса газа: $m = 18\text{ г} = 0,018\text{ кг}$<br>
+          Начальная температура: $T_1 = 400\text{ К}$<br>
+          Начальный объем: $V_1 = 4,0\text{ л} = 4,0\cdot 10^{-3}\text{ м}^3$<br>
+          Конечная плотность: $\rho_2 = 6,0\text{ кг/м}^3$<br>
+          Процесс изобарный ($p = \text{const}$), масса газа постоянна ($m = \text{const}$).<br><br>
+          Уравнение имеет вид $pV = \frac{m}{M}RT$. Так как давление $p$, масса $m$ и молярная масса $M$ газа не меняются:<br>
+          1. Для первого состояния:
+          <div class="math-scroll">$$pV_1 = \frac{m}{M}RT_1$$</div>
+          2. Для второго состояния:
+          <div class="math-scroll">$$pV_2 = \frac{m}{M}RT_2$$</div>
+          <strong>2. Подставим плотность во второе уравнение</strong><br>
+          Мы знаем, что объем связан с плотностью формулой $V_2 = \frac{m}{\rho_2}$. Подставим это выражение во второе уравнение:
+          <div class="math-scroll">$$p \cdot \frac{m}{\rho_2} = \frac{m}{M}RT_2$$</div>
+          <strong>3. Разделим второе уравнение на первое</strong>
+          <div class="math-scroll">$$\frac{p \cdot \frac{m}{\rho_2}}{pV_1} = \frac{\frac{m}{M}RT_2}{\frac{m}{M}RT_1}$$</div>
+          Сокращаем одинаковые величины ($p$, $m$, $M$ и $R$):
+          <div class="math-scroll">$$\frac{m}{\rho_2 V_1} = \frac{T_2}{T_1}$$</div>
+          <strong>4. Выразим и вычислим температуру $T_2$</strong><br>
+          Переведем данные в СИ: $m = 18\text{ г} = 0,018\text{ кг}$, $V_1 = 4,0\text{ л} = 4,0\cdot 10^{-3}\text{ м}^3$.
+          <div class="math-scroll">$$T_2 = \frac{m \cdot T_1}{\rho_2 \cdot V_1} = \frac{0,018 \cdot 400}{6,0 \cdot 4,0 \cdot 10^{-3}} = \frac{7,2}{0,024} = 300\text{ К}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" id="task-10">
+      <div class="task-header"><span class="task-badge">Задача 10</span></div>
+      <div class="task-text">Сосуд, содержащий гелий $\left(M_1 = 4\text{ }\frac{\text{г}}{\text{моль}}\right)$ массой $m_1 = 2,0\text{ г}$, разорвался при температуре $t_1 = 335\text{ }^\circ\text{C}$. Максимальная масса $m_2$ азота $\left(M_2 = 28\text{ }\frac{\text{г}}{\text{моль}}\right)$, который может храниться в таком же сосуде при температуре $t_2 = 31\text{ }^\circ\text{C}$ и пятикратном запасе прочности $\left(\frac{p_1}{p_2} = 5\right)$, равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(10, 1, this)">1) 2,5 г;</button>
+        <button class="btn-option" onclick="handleChoice(10, 2, this)">2) 3,7 г;</button>
+        <button class="btn-option" onclick="handleChoice(10, 3, this)">3) 5,6 г;</button>
+        <button class="btn-option" onclick="handleChoice(10, 4, this)">4) 7,5 г;</button>
+        <button class="btn-option" onclick="handleChoice(10, 5, this)">5) 9,3 г.</button>
+      </div>
+      <div class="feedback-msg" id="fb-10"></div>
+      <button class="btn-solution-toggle" id="btn-sol-10" onclick="toggleSolution(10)">Показать Решение</button>
+      <div class="solution-box" id="sol-10">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Молярная масса гелия: $M_1 = 4\text{ г/моль} = 4\cdot 10^{-3}\text{ кг/моль}$<br>
+          Масса гелия: $m_1 = 2,0\text{ г} = 2,0\cdot 10^{-3}\text{ кг}$<br>
+          Температура гелия: $T_1 = 335 + 273 = 608\text{ К}$<br>
+          Молярная масса азота: $M_2 = 28\text{ г/моль} = 28\cdot 10^{-3}\text{ кг/моль}$<br>
+          Температура азота: $T_2 = 31 + 273 = 304\text{ К}$<br>
+          Отношение давлений (запас прочности): $\frac{p_1}{p_2} = 5$<br>
+          Объем сосудов одинаковый ($V_1 = V_2 = V$).<br><br>
+          <strong>Запишем уравнение Менделеева — Клапейрона для каждого газа:</strong><br>
+          Для гелия:
+          <div class="math-scroll">$$p_1 V = \frac{m_1}{M_1}RT_1$$</div>
+          Для азота:
+          <div class="math-scroll">$$p_2 V = \frac{m_2}{M_2}RT_2$$</div>
+          Разделим первое уравнение на второе и выразим $m_2$:
+          <div class="math-scroll">$$\frac{p_1}{p_2} = \frac{m_1 M_2 T_1}{m_2 M_1 T_2}$$</div>
+          <div class="math-scroll">$$m_2 = m_1 \cdot \frac{p_2}{p_1} \cdot \frac{M_2}{M_1} \cdot \frac{T_1}{T_2}$$</div>
+          Подставим значения и вычислим (массу и молярную массу можно не переводить в кг, так как их отношения безразмерны):
+          <div class="math-scroll">$$m_2 = 2,0 \cdot \frac{1}{5} \cdot \frac{28}{4} \cdot \frac{608}{304} = 2,0 \cdot 0,2 \cdot 7 \cdot 2 = 5,6\text{ г}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 11 -->
+    <div class="task-card" id="task-11">
+      <div class="task-header"><span class="task-badge">Задача 11</span></div>
+      <div class="task-text">При давлении $p_1 = 1,0\cdot 10^5\text{ Па}$ и температуре $T_1 = 300\text{ К}$ плотность воздуха $\rho_1 = 1,5\text{ }\frac{\text{кг}}{\text{м}^3}$. Если давление и абсолютная температура воздуха станут $p_2 = 0,5\cdot 10^5\text{ Па}$ и $T_2 = 250\text{ К}$ соответственно, то плотность $\rho_2$ воздуха станет равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(11, 1, this)">1) $0,1\text{ }\frac{\text{кг}}{\text{м}^3}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 2, this)">2) $0,3\text{ }\frac{\text{кг}}{\text{м}^3}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 3, this)">3) $0,6\text{ }\frac{\text{кг}}{\text{м}^3}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 4, this)">4) $0,8\text{ }\frac{\text{кг}}{\text{м}^3}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 5, this)">5) $0,9\text{ }\frac{\text{кг}}{\text{м}^3}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-11"></div>
+      <button class="btn-solution-toggle" id="btn-sol-11" onclick="toggleSolution(11)">Показать Решение</button>
+      <div class="solution-box" id="sol-11">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано:</strong><br>
+          $p_1 = 1,0\cdot 10^5\text{ Па}$, $T_1 = 300\text{ К}$, $\rho_1 = 1,5\text{ кг/м}^3$<br>
+          $p_2 = 0,5\cdot 10^5\text{ Па}$, $T_2 = 250\text{ К}$<br><br>
+          Запишем уравнение Менделеева — Клапейрона через плотность $\rho = \frac{m}{V}$:
+          <div class="math-scroll">$$pV = \frac{m}{M}RT \Longrightarrow p = \frac{\rho RT}{M}$$</div>
+          Запишем соотношение для двух состояний воздуха (молярная масса $M$ постоянна):
+          <div class="math-scroll">$$\frac{p_1}{\rho_1 T_1} = \frac{p_2}{\rho_2 T_2}$$</div>
+          Выразим и вычислим конечную плотность $\rho_2$:
+          <div class="math-scroll">$$\rho_2 = \rho_1 \cdot \frac{p_2}{p_1} \cdot \frac{T_1}{T_2}$$</div>
+          <div class="math-scroll">$$\rho_2 = 1,5 \cdot \frac{0,5\cdot 10^5}{1,0\cdot 10^5} \cdot \frac{300}{250} = 1,5 \cdot 0,5 \cdot 1,2 = 0,9\text{ кг/м}^3$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 12 -->
+    <div class="task-card" id="task-12">
+      <div class="task-header"><span class="task-badge">Задача 12</span></div>
+      <div class="task-text">После того как протопили печь, температура воздуха в комнате повысилась от $t_1 = 15\text{ }^\circ\text{C}$ до $t_2 = 27\text{ }^\circ\text{C}$. Если атмосферное давление воздуха в комнате осталось неизменным, то относительное изменение массы $\left|\frac{\Delta m}{m_1}\right|$ воздуха в комнате равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(12, 1, this)">1) 1,8 %;</button>
+        <button class="btn-option" onclick="handleChoice(12, 2, this)">2) 2,0 %;</button>
+        <button class="btn-option" onclick="handleChoice(12, 3, this)">3) 3,0 %;</button>
+        <button class="btn-option" onclick="handleChoice(12, 4, this)">4) 4,0 %;</button>
+        <button class="btn-option" onclick="handleChoice(12, 5, this)">5) 8,0 %.</button>
+      </div>
+      <div class="feedback-msg" id="fb-12"></div>
+      <button class="btn-solution-toggle" id="btn-sol-12" onclick="toggleSolution(12)">Показать Решение</button>
+      <div class="solution-box" id="sol-12">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано:</strong><br>
+          Начальная температура: $T_1 = 15 + 273 = 288\text{ К}$<br>
+          Конечная температура: $T_2 = 27 + 273 = 300\text{ К}$<br>
+          Объем комнаты $V$, давление $p$ и молярная масса воздуха $M$ не меняются.<br><br>
+          <strong>Запишем уравнение Менделеева — Клапейрона до и после нагрева:</strong><br>
+          До нагрева: $pV = \frac{m_1}{M}RT_1 \Longrightarrow m_1 = \frac{pVM}{RT_1}$<br>
+          После нагрева: $pV = \frac{m_2}{M}RT_2 \Longrightarrow m_2 = \frac{pVM}{RT_2}$<br><br>
+          <strong>Найдем отношение масс $\frac{m_2}{m_1}$:</strong>
+          <div class="math-scroll">$$\frac{m_2}{m_1} = \frac{T_1}{T_2} = \frac{288}{300} = 0,96$$</div>
+          Это означает, что в комнате осталось 96% от первоначальной массы воздуха ($m_2 = 0,96\,m_1$).<br><br>
+          <strong>4. Вычислим модуль относительного изменения массы:</strong>
+          <div class="math-scroll">$$\left|\frac{\Delta m}{m_1}\right| = \left|\frac{m_2 - m_1}{m_1}\right| = \left|\frac{0,96\,m_1 - m_1}{m_1}\right| = 0,04 = 4,0\%$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 13 -->
+    <div class="task-card" id="task-13">
+      <div class="task-header"><span class="task-badge">Задача 13</span></div>
+      <div class="task-text">В вертикальном цилиндре, площадь основания которого $S = 100\text{ см}^2$, находится воздух при температуре $t_1 = 7\text{ }^\circ\text{C}$. На высоте $h = 46\text{ см}$ от основания цилиндра находится подвижный гладкий поршень массой $m_0 = 10,0\text{ кг}$. На поршень положили груз массой $m = 5,0\text{ кг}$, воздух в цилиндре нагрели до температуры $t_2 = 77\text{ }^\circ\text{C}$. Если атмосферное давление $p_0 = 100\text{ кПа}$, то модуль перемещения $\Delta r$ поршня вверх равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(13, 1, this)">1) 5 см;</button>
+        <button class="btn-option" onclick="handleChoice(13, 2, this)">2) 6 см;</button>
+        <button class="btn-option" onclick="handleChoice(13, 3, this)">3) 9 см;</button>
+        <button class="btn-option" onclick="handleChoice(13, 4, this)">4) 10 см;</button>
+        <button class="btn-option" onclick="handleChoice(13, 5, this)">5) 12 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-13"></div>
+      <button class="btn-solution-toggle" id="btn-sol-13" onclick="toggleSolution(13)">Показать Решение</button>
+      <div class="solution-box" id="sol-13">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Площадь поршня: $S = 100\text{ см}^2 = 100\cdot 10^{-4}\text{ м}^2 = 0,01\text{ м}^2$<br>
+          Начальная температура: $T_1 = 7 + 273 = 280\text{ К}$<br>
+          Конечная температура: $T_2 = 77 + 273 = 350\text{ К}$<br>
+          Начальная высота: $h_1 = 46\text{ см} = 0,46\text{ м}$<br>
+          Масса поршня: $m_0 = 10,0\text{ кг}$<br>
+          Масса груза: $m = 5,0\text{ кг}$<br>
+          Атмосферное давление: $p_0 = 100\text{ кПа} = 10^5\text{ Па}$<br>
+          Ускорение свободного падения: $g = 10\text{ м/с}^2$<br><br>
+          <strong>2. Найдем давление воздуха в цилиндре до и после добавления груза:</strong><br>
+          Давление газа под поршнем уравновешивает атмосферное давление и вес самого поршня (а во втором случае — еще и груза):<br>
+          • В первом состоянии:
+          <div class="math-scroll">$$p_1 = p_0 + \frac{m_0 g}{S} = 10^5 + \frac{10,0 \cdot 10}{0,01} = 10^5 + 10^4 = 1,1\cdot 10^5\text{ Па}$$</div>
+          • Во втором состоянии:
+          <div class="math-scroll">$$p_2 = p_0 + \frac{(m_0 + m)g}{S} = 10^5 + \frac{(10,0 + 5,0) \cdot 10}{0,01} = 10^5 + 1,5\cdot 10^4 = 1,15\cdot 10^5\text{ Па}$$</div>
+          <strong>3. Применим объединенный газовый закон (закон Клапейрона):</strong><br>
+          Масса газа не меняется, а объем цилиндра равен произведению площади основания на высоту ($V_1 = Sh_1$, $V_2 = Sh_2$):
+          <div class="math-scroll">$$\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2} \Longrightarrow \frac{p_1 Sh_1}{T_1} = \frac{p_2 Sh_2}{T_2}$$</div>
+          <strong>4. Выразим конечную высоту $h_2$ и найдем перемещение $\Delta r$:</strong>
+          <div class="math-scroll">$$h_2 = h_1 \cdot \frac{p_1}{p_2} \cdot \frac{T_2}{T_1}$$</div>
+          <div class="math-scroll">$$h_2 = 46 \cdot \frac{1,1\cdot 10^5}{1,15\cdot 10^5} \cdot \frac{350}{280} = 46 \cdot \frac{110}{115} \cdot \frac{5}{4} = 46 \cdot \frac{22}{23} \cdot \frac{5}{4} = 2 \cdot 22 \cdot \frac{5}{4} = 55\text{ см}$$</div>
+          Модуль перемещения поршня вверх:
+          <div class="math-scroll">$$\Delta r = h_2 - h_1 = 55 - 46 = 9\text{ см}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 14 -->
+    <div class="task-card" id="task-14">
+      <div class="task-header"><span class="task-badge">Задача 14</span></div>
+      <div class="task-text">По газопроводу течет газ при давлении $p = 0,83\text{ МПа}$ и температуре $T = 300\text{ К}$. За промежуток времени $\tau = 2,5\text{ мин}$ через поперечное сечение трубы площадью $S = 5,0\text{ см}^2$ протекает газ массой $m = 2,0\text{ кг}$. Если молярная масса газа $M = 40\text{ }\frac{\text{г}}{\text{моль}}$, то модуль скорости $\upsilon$ газа в трубе равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(14, 1, this)">1) $1,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 2, this)">2) $2,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 3, this)">3) $4,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 4, this)">4) $7,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 5, this)">5) $10,0\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-14"></div>
+      <button class="btn-solution-toggle" id="btn-sol-14" onclick="toggleSolution(14)">Показать Решение</button>
+      <div class="solution-box" id="sol-14">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Давление: $p = 0,83\text{ МПа} = 0,83\cdot 10^6\text{ Па}$<br>
+          Температура: $T = 300\text{ К}$<br>
+          Время: $\tau = 2,5\text{ мин} = 2,5 \cdot 60 = 150\text{ с}$<br>
+          Площадь сечения трубы: $S = 5,0\text{ см}^2 = 5,0\cdot 10^{-4}\text{ м}^2$<br>
+          Масса газа: $m = 2,0\text{ кг}$<br>
+          Молярная масса: $M = 40\text{ г/моль} = 40\cdot 10^{-3}\text{ кг/моль}$<br>
+          Универсальная газовая постоянная: $R = 8,31\text{ Дж/(моль}\cdot\text{К)}$ (в тестах РИКЗ часто берут $8,3\text{ Дж/(моль}\cdot\text{К)}$)<br><br>
+          <strong>Свяжем объем протекающего газа со скоростью потока:</strong><br>
+          За время $\tau$ газ проходит расстояние $l = \upsilon\tau$, занимая цилиндрический объем:
+          <div class="math-scroll">$$V = S \cdot l = S \cdot \upsilon \cdot \tau$$</div>
+          <strong>Подставим этот объем в уравнение Менделеева — Клапейрона:</strong>
+          <div class="math-scroll">$$pV = \frac{m}{M}RT \Longrightarrow pS\upsilon\tau = \frac{m}{M}RT$$</div>
+          <strong>4. Выразим скорость $\upsilon$ и вычислим ее:</strong>
+          <div class="math-scroll">$$\upsilon = \frac{mRT}{MpS\tau}$$</div>
+          <div class="math-scroll">$$\upsilon = \frac{2,0 \cdot 8,3 \cdot 300}{40\cdot 10^{-3} \cdot 0,83\cdot 10^6 \cdot 5,0\cdot 10^{-4} \cdot 150}$$</div>
+          Упростим числитель и знаменатель (заметим, что $\frac{8,3}{0,83\cdot 10^6} = 10^{-5}$, а $\frac{300}{150} = 2$):
+          <div class="math-scroll">$$\upsilon = \frac{2,0 \cdot 10^{-5} \cdot 2}{40\cdot 10^{-3} \cdot 5,0\cdot 10^{-4}} = \frac{4\cdot 10^{-5}}{200\cdot 10^{-7}} = \frac{4\cdot 10^{-5}}{2\cdot 10^{-5}} = 2,0\text{ м/с}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 15 -->
+    <div class="task-card" id="task-15">
+      <div class="task-header"><span class="task-badge">Задача 15</span></div>
+      <div class="task-text">Компрессор захватывает при каждом качании воздух объемом $V_0 = 2,8\text{ дм}^3$ при атмосферном давлении $p_0 = 100\text{ кПа}$ и температуре $T_0 = 280\text{ К}$ и нагнетает его в резервуар объемом $V = 1,0\text{ м}^3$. Температура воздуха в резервуаре поддерживается $T = 300\text{ К}$. Число качаний $n$, которые должен сделать компрессор для увеличения давления в резервуаре на $\Delta p = 0,3\text{ МПа}$, равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(15, 1, this)">1) $1,0\cdot 10^1$;</button>
+        <button class="btn-option" onclick="handleChoice(15, 2, this)">2) $1,0\cdot 10^2$;</button>
+        <button class="btn-option" onclick="handleChoice(15, 3, this)">3) $1,0\cdot 10^3$;</button>
+        <button class="btn-option" onclick="handleChoice(15, 4, this)">4) $1,0\cdot 10^4$;</button>
+        <button class="btn-option" onclick="handleChoice(15, 5, this)">5) $1,0\cdot 10^5$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-15"></div>
+      <button class="btn-solution-toggle" id="btn-sol-15" onclick="toggleSolution(15)">Показать Решение</button>
+      <div class="solution-box" id="sol-15">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>1. Первое состояние (воздух на улице)</strong><br>
+          1. <strong>Объем:</strong> За один раз компрессор захватывает $V_0$, значит за $n$ качаний он соберет объем $V_1 = nV_0$.<br>
+          2. <strong>Давление:</strong> На улице этот воздух находится под атмосферным давлением $p_1 = p_0$.<br>
+          3. <strong>Температура:</strong> Уличная температура составляет $T_1 = T_0$.<br><br>
+          <strong>2. Второе состояние (этот же воздух внутри резервуара)</strong><br>
+          1. <strong>Объем:</strong> Попав в баллон, эта порция воздуха расширяется (или сжимается) и занимает весь предоставленный ей объем резервуара $V_2 = V$.<br>
+          2. <strong>Температура:</strong> Воздух нагревается до температуры в резервуаре $T_2 = T$.<br>
+          3. <strong>Давление:</strong> Эта зашедшая порция газа создает в баллоне свое собственное давление, которое по условию равно прибавке давления $p_2 = \Delta p$ (так значок $\Delta p$ задан в самом условии задачи).<br><br>
+          <strong>3. Уравнение состояния для этой порции воздуха</strong><br>
+          Так как мы следим за одной и той же порцией уличного воздуха (ее масса $m$ и количество вещества $\nu$ постоянны), для нее сразу выполняется закон Клапейрона:
+          <div class="math-scroll">$$\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2}$$</div>
+          Подставим параметры первого и второго состояний:
+          <div class="math-scroll">$$\frac{p_0 \cdot (nV_0)}{T_0} = \frac{\Delta p \cdot V}{T}$$</div>
+          Выразим число качаний $n$:
+          <div class="math-scroll">$$n = \frac{\Delta p \cdot V \cdot T_0}{p_0 \cdot V_0 \cdot T}$$</div>
+          Подставим числа в СИ ($V_0 = 2,8\cdot 10^{-3}\text{ м}^3$, $p_0 = 10^5\text{ Па}$, $T_0 = 280\text{ К}$, $V = 1,0\text{ м}^3$, $T = 300\text{ К}$, $\Delta p = 3\cdot 10^5\text{ Па}$):
+          <div class="math-scroll">$$n = \frac{3\cdot 10^5 \cdot 1,0 \cdot 280}{10^5 \cdot 2,8\cdot 10^{-3} \cdot 300} = 1000 = 1,0\cdot 10^3$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 16 -->
+    <div class="task-card" id="task-16">
+      <div class="task-header"><span class="task-badge">Задача 16</span></div>
+      <div class="task-text">В герметично закрытом полиэтиленовом пакете находится воздух при температуре $t_1 = 24\text{ }^\circ\text{C}$ и давлении, равном атмосферному давлению $p_0 = 100\text{ кПа}$. Если при опускании пакета в воду $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ на глубину $h = 19\text{ м}$ его объем уменьшится втрое, то температура $t_2$ на этой глубине равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(16, 1, this)">1) $10\text{ }^\circ\text{C}$;</button>
+        <button class="btn-option" onclick="handleChoice(16, 2, this)">2) $14\text{ }^\circ\text{C}$;</button>
+        <button class="btn-option" onclick="handleChoice(16, 3, this)">3) $16\text{ }^\circ\text{C}$;</button>
+        <button class="btn-option" onclick="handleChoice(16, 4, this)">4) $19\text{ }^\circ\text{C}$;</button>
+        <button class="btn-option" onclick="handleChoice(16, 5, this)">5) $23\text{ }^\circ\text{C}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-16"></div>
+      <button class="btn-solution-toggle" id="btn-sol-16" onclick="toggleSolution(16)">Показать Решение</button>
+      <div class="solution-box" id="sol-16">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Начальная температура: $T_1 = 24 + 273 = 297\text{ К}$<br>
+          Начальное давление: $p_1 = p_0 = 100\text{ кПа} = 1,0\cdot 10^5\text{ Па}$<br>
+          Плотность воды: $\rho_{\text{в}} = 1,0\text{ г/см}^3 = 1000\text{ кг/м}^3$<br>
+          Глубина: $h = 19\text{ м}$<br>
+          Изменение объема: $V_2 = \frac{V_1}{3}$ (объем уменьшился втрое)<br>
+          Ускорение свободного падения: $g = 10\text{ м/с}^2$<br><br>
+          <strong>Найдем давление воздуха в пакете на глубине $h$:</strong><br>
+          Так как пакет мягкий (полиэтиленовый), давление воздуха внутри него равно внешнему давлению воды на глубине $h$ (сумме атмосферного и гидростатического давлений):
+          <div class="math-scroll">$$p_2 = p_0 + \rho_{\text{в}}gh = 1,0\cdot 10^5 + 1000 \cdot 10 \cdot 19 = 1,0\cdot 10^5 + 1,9\cdot 10^5 = 2,9\cdot 10^5\text{ Па}$$</div>
+          <strong>Применим объединенный газовый закон (закон Клапейрона):</strong><br>
+          Пакет герметичен, поэтому масса воздуха внутри не меняется:
+          <div class="math-scroll">$$\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2}$$</div>
+          <strong>Выразим и вычислим температуру $T_2$ на глубине:</strong>
+          <div class="math-scroll">$$T_2 = T_1 \cdot \frac{p_2}{p_1} \cdot \frac{V_2}{V_1}$$</div>
+          <div class="math-scroll">$$T_2 = 297 \cdot \frac{2,9\cdot 10^5}{1,0\cdot 10^5} \cdot \frac{1}{3} = 99 \cdot 2,9 = 287,1\text{ К}$$</div>
+          <strong>Переведем температуру обратно в градусы Цельсия:</strong>
+          <div class="math-scroll">$$t_2 = 287,1 - 273 = 14,1\text{ }^\circ\text{C} \approx 14\text{ }^\circ\text{C}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 17 -->
+    <div class="task-card" id="task-17">
+      <div class="task-header"><span class="task-badge">Задача 17</span></div>
+      <div class="task-text">Эластичный резиновый шар, масса оболочки которого $m_0 = 198\text{ г}$, наполнен азотом $\left(M = 28\text{ }\frac{\text{г}}{\text{моль}}\right)$ и находится в равновесии (плавает) в воде $\left(\rho = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ на глубине $h = 73\text{ м}$, где температура воды $t = 7\text{ }^\circ\text{C}$. Атмосферное давление $p_0 = 1,0\cdot 10^5\text{ Па}$. Если толщиной оболочки шара пренебречь, то масса $m$ азота в нем равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(17, 1, this)">1) 2,0 г;</button>
+        <button class="btn-option" onclick="handleChoice(17, 2, this)">2) 7,0 г;</button>
+        <button class="btn-option" onclick="handleChoice(17, 3, this)">3) 14 г;</button>
+        <button class="btn-option" onclick="handleChoice(17, 4, this)">4) 28 г;</button>
+        <button class="btn-option" onclick="handleChoice(17, 5, this)">5) 73 г.</button>
+      </div>
+      <div class="feedback-msg" id="fb-17"></div>
+      <button class="btn-solution-toggle" id="btn-sol-17" onclick="toggleSolution(17)">Показать Решение</button>
+      <div class="solution-box" id="sol-17">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Так как шар с азотом находится в равновесии, то равнодействующая сил, действующих на него, равна нулю. На шар с азотом действуют: вниз сила тяжести оболочки шара $m_0\vec{g}$ и сила тяжести азота $m\vec{g}$, вверх сила Архимеда $\vec{F}_{\text{A}}$. Модуль силы Архимеда $F_{\text{A}} = \rho gV$. Объем азота, равный объему шара, найдем из уравнения состояния газа $pV = \frac{m}{M}RT$. Давление газа $p = p_0 + \rho gh$. Запишем второй закон Ньютона: $F_{\text{A}} = m_0 g + mg$. Из записанных уравнений сначала выразим объем шара:
+          <div class="math-scroll">$$V = \frac{mRT}{M(p_0 + \rho gh)},$$</div>
+          а затем найдем массу азота:
+          <div class="math-scroll">$$m = \frac{m_0 M(p_0 + \rho gh)}{\rho RT - M(p_0 + \rho gh)} = 2,0\text{ г}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 18 -->
+    <div class="task-card" id="task-18">
+      <div class="task-header"><span class="task-badge">Задача 18</span></div>
+      <div class="task-text">Аэростат был наполнен водородом при температуре $t_1 = 16\text{ }^\circ\text{C}$. После увеличения температуры водорода до $t_2 = 33\text{ }^\circ\text{C}$ его давление повысилось. После этого открылся регулировочный клапан, и часть газа массой $\Delta m = 500\text{ г}$ вышла из аэростата, а давление снизилось до первоначального. Если при температуре $t_1$ плотность водорода была $\rho = 0,09\text{ }\frac{\text{кг}}{\text{м}^3}$, то объем $V$ аэростата равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(18, 1, this)">1) $10\text{ м}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(18, 2, this)">2) $20\text{ м}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(18, 3, this)">3) $100\text{ м}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(18, 4, this)">4) $200\text{ м}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(18, 5, this)">5) $500\text{ м}^3$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-18"></div>
+      <button class="btn-solution-toggle" id="btn-sol-18" onclick="toggleSolution(18)">Показать Решение</button>
+      <div class="solution-box" id="sol-18">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Начальная температура: $T_1 = 16 + 273 = 289\text{ К}$<br>
+          Конечная температура: $T_2 = 33 + 273 = 306\text{ К}$<br>
+          Масса вышедшего водорода: $\Delta m = 500\text{ г} = 0,5\text{ кг}$<br>
+          Начальная плотность водорода: $\rho_1 = 0,09\text{ кг/м}^3$<br>
+          Объем аэростата $V$ и итоговое давление $p$ равны начальным ($p_2 = p_1 = p$).<br><br>
+          <strong>Свяжем начальную и конечную массы газа через уравнение Менделеева — Клапейрона:</strong><br>
+          До нагрева: $pV = \frac{m_1}{M}RT_1$<br>
+          После выпуска части газа: $pV = \frac{m_2}{M}RT_2$<br>
+          Приравняем правые части:
+          <div class="math-scroll">$$m_1 T_1 = m_2 T_2$$</div>
+          Выразим конечную массу $m_2 = m_1 - \Delta m$ и найдем начальную массу $m_1$:
+          <div class="math-scroll">$$m_1 T_1 = (m_1 - \Delta m)T_2$$</div>
+          <div class="math-scroll">$$m_1 T_1 = m_1 T_2 - \Delta m T_2 \Longrightarrow m_1(T_2 - T_1) = \Delta m T_2$$</div>
+          <div class="math-scroll">$$m_1 = \frac{\Delta m \cdot T_2}{T_2 - T_1} = \frac{0,5 \cdot 306}{306 - 289} = \frac{153}{17} = 9\text{ кг}$$</div>
+          Вычислим объем аэростата $V$ через начальную плотность:
+          <div class="math-scroll">$$V = \frac{m_1}{\rho_1} = \frac{9}{0,09} = 100\text{ м}^3$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 19 -->
+    <div class="task-card" id="task-19">
+      <div class="task-header"><span class="task-badge">Задача 19</span></div>
+      <div class="task-text">Запаянная с одного конца стеклянная трубка заполнена воздухом и погружена вертикально открытым концом в сосуд с ртутью $\left(\rho = 13,6\text{ }\frac{\text{г}}{\text{см}^3}\right)$. Уровень ртути в трубке находится выше уровня ртути в сосуде на $\Delta h = 5,0\text{ см}$. Длина части трубки, заполненной воздухом, $h = 50,0\text{ см}$. Температура этого воздуха $T_1 = 290\text{ К}$, атмосферное давление $p_0 = 100\text{ кПа}$. Если ртуть в трубке опустится до уровня ртути в сосуде, то воздух, находящийся в ней, нагреют до абсолютной температуры $T_2$, равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(19, 1, this)">1) 300 К;</button>
+        <button class="btn-option" onclick="handleChoice(19, 2, this)">2) 324 К;</button>
+        <button class="btn-option" onclick="handleChoice(19, 3, this)">3) 330 К;</button>
+        <button class="btn-option" onclick="handleChoice(19, 4, this)">4) 342 К;</button>
+        <button class="btn-option" onclick="handleChoice(19, 5, this)">5) 350 К.</button>
+      </div>
+      <div class="feedback-msg" id="fb-19"></div>
+      <button class="btn-solution-toggle" id="btn-sol-19" onclick="toggleSolution(19)">Показать Решение</button>
+      <div class="solution-box" id="sol-19">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона для двух состояний воздуха в трубке:
+          <div class="math-scroll">$$\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2}.$$</div>
+          Начальный и конечный объемы воздуха в трубке $V_1 = Sh$ и $V_2 = S(h + \Delta h)$. Давление воздуха в трубке $p_1 = (p_0 - \rho g\Delta h)$ и $p_2 = p_0$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$T_2 = \frac{T_1 p_0(h + \Delta h)}{(p_0 - \rho g\Delta h)h} = 342\text{ К}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 20 -->
+    <div class="task-card" id="task-20">
+      <div class="task-header"><span class="task-badge">Задача 20</span></div>
+      <div class="task-text">Закрытый горизонтально расположенный цилиндрический сосуд с гладкими стенками разделен подвижным теплопроводящим поршнем на две части, в которых находятся равные массы идеальных газов. В одной части сосуда содержится гелий $\left(M_1 = 4\text{ }\frac{\text{г}}{\text{моль}}\right)$, в другой — водород $\left(M_2 = 2\text{ }\frac{\text{г}}{\text{моль}}\right)$. Часть сосуда $\eta$, которую занимает гелий, равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(20, 1, this)">1) $\frac{1}{8}$;</button>
+        <button class="btn-option" onclick="handleChoice(20, 2, this)">2) $\frac{1}{3}$;</button>
+        <button class="btn-option" onclick="handleChoice(20, 3, this)">3) $\frac{1}{2}$;</button>
+        <button class="btn-option" onclick="handleChoice(20, 4, this)">4) $\frac{2}{3}$;</button>
+        <button class="btn-option" onclick="handleChoice(20, 5, this)">5) $\frac{3}{4}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-20"></div>
+      <button class="btn-solution-toggle" id="btn-sol-20" onclick="toggleSolution(20)">Показать Решение</button>
+      <div class="solution-box" id="sol-20">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнения состояния идеального газа для гелия и водорода:
+          <div class="math-scroll">$$pV_1 = \frac{m}{M_1}RT\quad\text{и}\quad pV_2 = \frac{m}{M_2}RT.$$</div>
+          Решая совместно эти уравнения, найдем объем, занимаемый водородом: $V_2 = \frac{V_1 M_1}{M_2}$. Подставим объем $V_2$ в формулу $\eta = \frac{V_1}{V} = \frac{V_1}{V_1 + V_2}$ и найдем ответ:
+          <div class="math-scroll">$$\eta = \frac{M_2}{M_1 + M_2} = \frac{1}{3}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 21 -->
+    <div class="task-card" id="task-21">
+      <div class="task-header"><span class="task-badge">Задача 21</span></div>
+      <div class="task-text">Температура идеального двухатомного газа в сосуде увеличилась от $t_1 = 27\text{ }^\circ\text{C}$ до $t_2 = 1527\text{ }^\circ\text{C}$. Если при этом $\frac{5}{6}$ молекул газа, находящегося в сосуде, распалась на атомы, то отношение конечного давления $p_2$ к начальному давлению $p_1$ газа в сосуде равно ... .</div>
+      <div class="calc-row">
+        <label>Введите отношение конечного давления к начальному:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-21">
+          <button class="btn-check" onclick="validateCalculation(21)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-21"></div>
+      <button class="btn-solution-toggle" id="btn-sol-21" onclick="toggleSolution(21)">Показать Решение</button>
+      <div class="solution-box" id="sol-21">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнения состояния идеального газа до и после распада молекул: $p_1 V = NkT_1$ и $p_2 V = N_2 kT_2$. Число частиц в сосуде после распада $N_2 = N_{\text{м}} + N_{\text{а}}$, где $N_{\text{м}} = \frac{1}{6}N$ — число молекул, $N_{\text{а}} = \frac{5}{6}N \cdot 2$ — число атомов. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\frac{p_2}{p_1} = \frac{11T_2}{6T_1} = 11.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 22 -->
+    <div class="task-card" id="task-22">
+      <div class="task-header"><span class="task-badge">Задача 22</span></div>
+      <div class="task-text">Два сосуда, соединенные трубкой с краном, содержат кислород равной массы при одинаковой температуре. В первом сосуде давление $p_1 = 100\text{ кПа}$, во втором — $p_2 = 300\text{ кПа}$. Если после открытия крана температура кислорода не изменилась, то в сосудах установилось давление $p$, равное ... кПа.</div>
+      <div class="calc-row">
+        <label>Введите установившееся давление в килопаскалях ($\text{кПа}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-22">
+          <button class="btn-check" onclick="validateCalculation(22)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-22"></div>
+      <button class="btn-solution-toggle" id="btn-sol-22" onclick="toggleSolution(22)">Показать Решение</button>
+      <div class="solution-box" id="sol-22">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона — Менделеева для кислорода, находящегося в первом, втором и объединенном сосудах: $p_1 V_1 = \nu RT$, $p_2 V_2 = \nu RT$ и $p(V_1 + V_2) = 2\nu RT$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$p = \frac{2p_1 p_2}{p_1 + p_2} = 150\text{ кПа}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 23 -->
+    <div class="task-card" id="task-23">
+      <div class="task-header"><span class="task-badge">Задача 23</span></div>
+      <div class="task-text">В двух сосудах находятся равные количества вещества одного и того же идеального газа при одинаковой температуре, причем объем первого сосуда в три раза больше объема второго сосуда. Давление в первом сосуде $p_1 = 60\text{ кПа}$. Если сосуды соединить тонкой короткой трубкой, то в них установится давление $p$, равное ... кПа.</div>
+      <div class="calc-row">
+        <label>Введите установившееся давление в килопаскалях ($\text{кПа}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-23">
+          <button class="btn-check" onclick="validateCalculation(23)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-23"></div>
+      <button class="btn-solution-toggle" id="btn-sol-23" onclick="toggleSolution(23)">Показать Решение</button>
+      <div class="solution-box" id="sol-23">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона — Менделеева для идеального газа, находящегося в первом, втором и объединенном сосудах: $p_1 V_1 = \nu RT$, $p_2 V_2 = \nu RT$ и $p(V_1 + V_2) = 2\nu RT$. Из записанных уравнений с учетом условия задачи $V_1 = 3V_2$ найдем ответ:
+          <div class="math-scroll">$$p = \frac{3p_1}{2} = 90\text{ кПа}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 24 -->
+    <div class="task-card" id="task-24">
+      <div class="task-header"><span class="task-badge">Задача 24</span></div>
+      <div class="task-text">Два сосуда объемами $V_1 = 2\text{ л}$ и $V_2 = 4\text{ л}$, заполненные гелием, соединены трубкой с краном. При закрытом кране давление газа в первом сосуде $p_1 = 400\text{ кПа}$, во втором — $p_2 = 200\text{ кПа}$. Температура газа в сосудах одинакова. Если первоначальная масса гелия в первом сосуде $m_1 = 18\text{ г}$, то после открытия крана во второй сосуд перетечет масса $\Delta m$ гелия, равная ... г.</div>
+      <div class="calc-row">
+        <label>Введите перетекшую массу гелия в граммах ($\text{г}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-24">
+          <button class="btn-check" onclick="validateCalculation(24)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-24"></div>
+      <button class="btn-solution-toggle" id="btn-sol-24" onclick="toggleSolution(24)">Показать Решение</button>
+      <div class="solution-box" id="sol-24">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона — Менделеева для гелия, находящегося в первом и втором сосудах до объединения: $p_1 V_1 = \frac{m_1}{M}RT$, $p_2 V_2 = \frac{m_2}{M}RT$. Решая совместно эти уравнения, получим $m_1 = m_2$. Запишем уравнение Клапейрона — Менделеева для гелия, находящегося в первом и втором сосудах после объединения:
+          <div class="math-scroll">$$pV_1 = \frac{(m_1 - \Delta m)}{M}RT,\quad pV_2 = \frac{(m_2 + \Delta m)}{M}RT.$$</div>
+          Решая совместно эти уравнения, с учетом $m_1 = m_2$ получим:
+          <div class="math-scroll">$$\Delta m = \frac{m_1(V_2 - V_1)}{V_2 + V_1} = 6\text{ г}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 25 -->
+    <div class="task-card" id="task-25">
+      <div class="task-header"><span class="task-badge">Задача 25</span></div>
+      <div class="task-text">Длинная вертикальная трубка, запаянная сверху, открытым концом погружена в сосуд с ртутью $\left(\rho = 13,6\text{ }\frac{\text{г}}{\text{см}^3}\right)$. При температуре $t_1 = 27\text{ }^\circ\text{C}$ уровни ртути в трубке и в сосуде совпадают, причем над уровнем ртути остается часть трубки длиной $l_1 = 1,35\text{ м}$. Воздух в трубке охлаждают. При этом ртуть поднимается в ней на высоту $\Delta h = 10\text{ см}$. Если атмосферное давление $p_0 = 100\text{ кПа}$, то воздух в трубке охладили до абсолютной температуры $T_2$, равной ... К.</div>
+      <div class="calc-row">
+        <label>Введите абсолютную температуру в кельвинах ($\text{К}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-25">
+          <button class="btn-check" onclick="validateCalculation(25)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-25"></div>
+      <button class="btn-solution-toggle" id="btn-sol-25" onclick="toggleSolution(25)">Показать Решение</button>
+      <div class="solution-box" id="sol-25">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона:
+          <div class="math-scroll">$$\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2}.$$</div>
+          Учитывая, что объем воздуха в трубке $V_1 = Sl_1$, $V_2 = S(l_1 - \Delta h)$ и давление воздуха $p_1 = p_0$, $p_2 = (p_0 - \rho g\Delta h)$, найдем ответ:
+          <div class="math-scroll">$$T_2 = \frac{T_1(p_0 - \rho g\Delta h)(l_1 - \Delta h)}{p_0 l_1} = 240\text{ К}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 26 -->
+    <div class="task-card" id="task-26">
+      <div class="task-header"><span class="task-badge">Задача 26</span></div>
+      <div class="task-text">Полый шар (с пренебрежимо малой толщиной оболочки) вместимостью $V = 0,12\text{ м}^3$ наполняют горячим воздухом, имеющим температуру $T_1 = 340\text{ К}$. Температура окружающего воздуха $T_2 = 290\text{ К}$. Давление воздуха внутри и снаружи шара равно атмосферному давлению $p_0 = 100\text{ кПа}$. Молярная масса воздуха $M = 29\text{ }\frac{\text{г}}{\text{моль}}$. Шар начнет подниматься вверх при наибольшей массе $m_0$ оболочки, равной ... г.</div>
+      <div class="calc-row">
+        <label>Введите массу оболочки в граммах ($\text{г}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-26">
+          <button class="btn-check" onclick="validateCalculation(26)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-26"></div>
+      <button class="btn-solution-toggle" id="btn-sol-26" onclick="toggleSolution(26)">Показать Решение</button>
+      <div class="solution-box" id="sol-26">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На шар с воздухом действуют: вниз сила тяжести оболочки шара $m_0\vec{g}$ и сила тяжести воздуха $m\vec{g}$, вверх сила Архимеда $\vec{F}_{\text{A}}$. Модуль силы Архимеда $F_{\text{A}} = \rho gV$. Объем воздуха равен объему шара, так как стенки шара тонкие. Из второго закона Ньютона следует: $F_{\text{A}} = m_0 g + mg$. Массу воздуха внутри шара найдем из уравнения состояния газа:
+          <div class="math-scroll">$$m = \frac{p_0 VM}{RT_1}.$$</div>
+          Плотность воздуха, окружающего шар, также найдем из уравнения состояния газа: $\rho = \frac{p_0 M}{RT_2}$. Решая совместно полученные уравнения, найдем ответ:
+          <div class="math-scroll">$$m_0 = \frac{p_0 VM(T_1 - T_2)}{RT_2 T_1} = 21\text{ г}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 27 -->
+    <div class="task-card" id="task-27">
+      <div class="task-header"><span class="task-badge">Задача 27</span></div>
+      <div class="task-text">Для удержания метеорологического шара-зонда массой $m = 25\text{ кг}$ у поверхности земли к нему необходимо приложить силу, модуль которой $F = 750\text{ Н}$. Атмосферное давление $p_0 = 100\text{ кПа}$, температура воздуха $t_0 = 27\text{ }^\circ\text{C}$. Когда шар отпустили, он достиг максимальной высоты подъема, давление атмосферного воздуха на которой $p = 10\text{ кПа}$. Если объем шара при подъеме увеличился в два раза, то абсолютная температура воздуха $T$ на этой высоте равна ... К.</div>
+      <div class="calc-row">
+        <label>Введите абсолютную температуру в кельвинах ($\text{К}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-27">
+          <button class="btn-check" onclick="validateCalculation(27)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-27"></div>
+      <button class="btn-solution-toggle" id="btn-sol-27" onclick="toggleSolution(27)">Показать Решение</button>
+      <div class="solution-box" id="sol-27">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем второй закон Ньютона в первом случае: $F_{\text{A}1} = F + mg$. Модуль силы Архимеда $F_{\text{A}1} = \rho_1 gV_1$. Плотность окружающего воздуха найдем из уравнения состояния газа: $p_0 = \frac{\rho_1}{M}RT_0$. Решая совместно записанные уравнения, получим:
+          <div class="math-scroll">$$\frac{p_0 MgV_1}{RT_0} = F + mg.$$</div>
+          Запишем второй закон Ньютона для второго случая: $F_{\text{A}2} = mg$. Модуль силы Архимеда $F_{\text{A}2} = \rho_2 g2V_1$. Плотность окружающего воздуха на максимальной высоте подъема шара $\rho_2 = \frac{pM}{RT}$. Решая совместно записанные уравнения, получим:
+          <div class="math-scroll">$$\frac{pMg2V_1}{RT} = mg.$$</div>
+          Из полученных уравнений найдем ответ:
+          <div class="math-scroll">$$T = \frac{2pT_0(F + mg)}{p_0 mg} = 240\text{ К}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 28 -->
+    <div class="task-card" id="task-28">
+      <div class="task-header"><span class="task-badge">Задача 28</span></div>
+      <div class="task-text">На горизонтальной поверхности лежит цилиндрический сосуд длиной $l = 1,0\text{ м}$. Внутри сосуда находится тонкий гладкий поршень, делящий его на две равные части. В каждой части сосуда содержится воздух при температуре $t_1 = 27\text{ }^\circ\text{C}$. Если воздух в одной части сосуда нагреть на величину $\Delta t = 60\text{ }^\circ\text{C}$, а в другой — охладить на $|\Delta t| = 60\text{ }^\circ\text{C}$, то поршень внутри сосуда сместится на расстояние $\Delta l$, равное ... см.</div>
+      <div class="calc-row">
+        <label>Введите смещение поршня в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-28">
+          <button class="btn-check" onclick="validateCalculation(28)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-28"></div>
+      <button class="btn-solution-toggle" id="btn-sol-28" onclick="toggleSolution(28)">Показать Решение</button>
+      <div class="solution-box" id="sol-28">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона — Менделеева для воздуха, находящегося в каждом сосуде после изменения температуры воздуха в них: $pV_1 = \nu RT_1$, $pV_2 = \nu RT_2$. Объем воздуха в первой (после нагревания) и второй (после охлаждения) частях сосуда:
+          <div class="math-scroll">$$V_1 = S\left(\frac{l}{2} + \Delta l\right)\quad\text{и}\quad V_2 = S\left(\frac{l}{2} - \Delta l\right).$$</div>
+          Температура $T_1 = 360\text{ К}$, $T_2 = 240\text{ К}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\Delta l = \frac{l(T_1 - T_2)}{2(T_1 + T_2)} = 10\text{ см}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 29 -->
+    <div class="task-card" id="task-29">
+      <div class="task-header"><span class="task-badge">Задача 29</span></div>
+      <div class="task-text">Гладкий поршень делит горизонтальный цилиндрический сосуд на две равные части, содержащие идеальный газ при температуре $t = 5\text{ }^\circ\text{C}$. Длина каждой части сосуда $l = 144\text{ мм}$. Если газ в одной части сосуда нагрели на величину $\Delta T_1 = 18\text{ К}$, а в другой — на $\Delta T_1 = 2\text{ К}$, то поршень внутри сосуда сместился на расстояние $\Delta l$, равное ... мм.</div>
+      <div class="calc-row">
+        <label>Введите смещение поршня в миллиметрах ($\text{мм}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-29">
+          <button class="btn-check" onclick="validateCalculation(29)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-29"></div>
+      <button class="btn-solution-toggle" id="btn-sol-29" onclick="toggleSolution(29)">Показать Решение</button>
+      <div class="solution-box" id="sol-29">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона — Менделеева для идеального газа, находящегося в каждой части сосуда после нагревания: $pV_1 = \nu RT_1$, $pV_2 = \nu RT_2$. Объем газа в одной и другой частях сосуда после нагревания: $V_1 = S(l + \Delta l)$ и $V_2 = S(l - \Delta l)$. Температура газа $T_1 = 296\text{ К}$ и $T_2 = 280\text{ К}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\Delta l = \frac{l(T_1 - T_2)}{T_1 + T_2} = 4\text{ мм}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 30 -->
+    <div class="task-card" id="task-30">
+      <div class="task-header"><span class="task-badge">Задача 30</span></div>
+      <div class="task-text">Вертикально расположенный цилиндрический сосуд высотой $H = 50\text{ см}$ разделен подвижным гладким тонким поршнем массой $m = 10\text{ кг}$ на две части, в каждой из которых содержится идеальный газ, количество вещества которого $\nu = 0,025\text{ моль}$. Сосуд закрыт с обоих концов. Если поршень находится на расстоянии $h = 20\text{ см}$ от дна, то абсолютная температура $T$ газа равна ... К.</div>
+      <div class="calc-row">
+        <label>Введите абсолютную температуру в кельвинах ($\text{К}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-30">
+          <button class="btn-check" onclick="validateCalculation(30)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-30"></div>
+      <button class="btn-solution-toggle" id="btn-sol-30" onclick="toggleSolution(30)">Показать Решение</button>
+      <div class="solution-box" id="sol-30">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем уравнение Клапейрона — Менделеева для идеального газа, находящегося в сосуде над поршнем и под ним: $p_1 V_1 = \nu RT$ и $p_2 V_2 = \nu RT$. Объем газа $V_1 = S(H - h)$, $V_2 = Sh$. Давление газа под поршнем $p_2 = p_1 + \frac{mg}{S}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$T = \frac{mgh(H - h)}{\nu R(H - 2h)} = 289\text{ К}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 31 -->
+    <div class="task-card" id="task-31">
+      <div class="task-header"><span class="task-badge">Задача 31</span></div>
+      <div class="task-text">В закрытом сосуде вместимостью $V = 2,0\text{ м}^3$ находится азот $\left(M_1 = 28\text{ }\frac{\text{г}}{\text{моль}}\right)$ массой $m_1 = 280\text{ г}$ и кислород $\left(M_2 = 32\text{ }\frac{\text{г}}{\text{моль}}\right)$ массой $m_2 = 320\text{ г}$. Если температура смеси газов $t = 16\text{ }^\circ\text{C}$, то давление $p$ газовой смеси равно ... кПа.</div>
+      <div class="calc-row">
+        <label>Введите давление смеси в килопаскалях ($\text{кПа}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-31">
+          <button class="btn-check" onclick="validateCalculation(31)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-31"></div>
+      <button class="btn-solution-toggle" id="btn-sol-31" onclick="toggleSolution(31)">Показать Решение</button>
+      <div class="solution-box" id="sol-31">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          По закону Дальтона $p = p_1 + p_2$. Запишем уравнение Клапейрона — Менделеева для азота и кислорода:
+          <div class="math-scroll">$$p_1 V = \frac{m_1}{M_1}RT\quad\text{и}\quad p_2 V = \frac{m_2}{M_2}RT.$$</div>
+          Решая совместно полученные уравнения, найдем ответ:
+          <div class="math-scroll">$$p = \frac{RT}{V}\left(\frac{m_1}{M_1} + \frac{m_2}{M_2}\right) = 24\text{ кПа}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 32 -->
+    <div class="task-card" id="task-32">
+      <div class="task-header"><span class="task-badge">Задача 32</span></div>
+      <div class="task-text">Баллон, содержащий некоторое количество кислорода $\left(M = 32\text{ }\frac{\text{г}}{\text{моль}}\right)$, разрывается при испытаниях при температуре $t_1 = 727\text{ }^\circ\text{C}$. Такой же баллон, содержащий смесь вдвое меньшего количества кислорода и вчетверо меньшего (по массе) количества неизвестного газа, разрывается при температуре $t_2 = 127\text{ }^\circ\text{C}$. Молярная масса $M_x$ неизвестного газа равна ... $\frac{\text{г}}{\text{моль}}$.</div>
+      <div class="calc-row">
+        <label>Введите молярную массу в $\frac{\text{г}}{\text{моль}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-32">
+          <button class="btn-check" onclick="validateCalculation(32)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-32"></div>
+      <button class="btn-solution-toggle" id="btn-sol-32" onclick="toggleSolution(32)">Показать Решение</button>
+      <div class="solution-box" id="sol-32">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Запишем дано в системе СИ:</strong><br>
+          Молярная масса кислорода: $M = 32\text{ г/моль} = 32\cdot 10^{-3}\text{ кг/моль}$<br>
+          Температура разрыва в первом случае: $T_1 = 727 + 273 = 1000\text{ К}$<br>
+          Температура разрыва во втором случае: $T_2 = 127 + 273 = 400\text{ К}$<br>
+          Пусть в первом случае масса кислорода в баллоне равна $m$. Тогда во втором случае:<br>
+          • масса кислорода: $m_1 = \frac{m}{2}$<br>
+          • масса неизвестного газа: $m_2 = \frac{m}{4}$<br><br>
+          Объем баллона $V$ одинаков, а давление разрыва $p_{\max}$ (максимальное давление, которое выдерживает баллон) в обоих случаях одинаково: $p_1 = p_2 = p_{\max}$.<br><br>
+          <strong>Запишем уравнение Менделеева — Клапейрона для первого испытания (чистый кислород):</strong>
+          <div class="math-scroll">$$p_{\max}V = \frac{m}{M}RT_1$$</div>
+          <strong>Запишем уравнение состояния для второго испытания (смесь газов) по закону Дальтона:</strong><br>
+          Давление смеси равно сумме парциальных давлений кислорода и неизвестного газа:
+          <div class="math-scroll">$$p_{\max}V = \left(\frac{m_1}{M} + \frac{m_2}{M_x}\right)RT_2$$</div>
+          Подставим $m_1 = \frac{m}{2}$ и $m_2 = \frac{m}{4}$:
+          <div class="math-scroll">$$p_{\max}V = \left(\frac{m}{2M} + \frac{m}{4M_x}\right)RT_2$$</div>
+          Приравняем правые части обоих уравнений (так как левые части $p_{\max}V$ равны):
+          <div class="math-scroll">$$\frac{m}{M}RT_1 = \left(\frac{m}{2M} + \frac{m}{4M_x}\right)RT_2$$</div>
+          Сократим обе части на $mR$:
+          <div class="math-scroll">$$\frac{T_1}{M} = \left(\frac{1}{2M} + \frac{1}{4M_x}\right)T_2$$</div>
+          <div class="math-scroll">$$M_x = \frac{MT_2}{2(2T_1 - T_2)} = 4\text{ }\frac{\text{г}}{\text{моль}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 33 -->
+    <div class="task-card" id="task-33">
+      <div class="task-header"><span class="task-badge">Задача 33</span></div>
+      <div class="task-text">Из цилиндрической трубки площадью поперечного сечения $S = 10,0\text{ см}^2$ спаяли замкнутый сосуд (рис. 134). Предварительно внутри сосуда расположили два гладких поршня, соединенные между собой невесомой тонкой упругой пружиной жесткостью $k = 100\text{ }\frac{\text{Н}}{\text{м}}$. Давление идеального газа, находящегося в сосуде, $p_0 = 100\text{ кПа}$, его температура $T_0 = 300\text{ К}$. Объем отсека с пружиной, которая не деформирована, $V_0 = 100\text{ см}^3$. Объем всего сосуда $V = 1,00\text{ дм}^3$. Газ в отсеке с пружиной нагрели, а температуру газа в остальной части сосуда оставили неизменной. Объем сосуда при нагревании не изменился. Если объем газа в отсеке с пружиной увеличился вдвое, абсолютная температура $T$, до которой нагрели газ в отсеке с пружиной, равна ... К.</div>
+      <div class="task-image-wrap">
+        <img src="image1.png" alt="Рис. 134" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+134';">
+      </div>
+      <div class="calc-row">
+        <label>Введите температуру в кельвинах ($\text{К}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-33">
+          <button class="btn-check" onclick="validateCalculation(33)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-33"></div>
+      <button class="btn-solution-toggle" id="btn-sol-33" onclick="toggleSolution(33)">Показать Решение</button>
+      <div class="solution-box" id="sol-33">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Обозначим количество вещества газа, находящегося в отсеке с пружиной, $\nu_1$, а в оставшейся части сосуда — $\nu_2$. Запишем уравнение Клапейрона — Менделеева для каждого отсека с газом для начального состояния: $p_0 V_0 = \nu_1 RT_0$ и $p_0(V - V_0) = \nu_2 RT_0$.<br><br>
+          После того как газ в отсеке с пружиной нагрелся до искомой температуры $T$, давление в отсеках изменилось. Обозначим давление газа в отсеке с пружиной $p_1$, а в оставшейся части сосуда — $p_2$. Уравнение Клапейрона — Менделеева для каждого отсека примет вид:
+          <div class="math-scroll">$$p_1 \cdot 2V_0 = \nu_1 RT\quad\text{и}\quad p_2(V - 2V_0) = \nu_2 RT_0.$$</div>
+          Кроме того, разность давлений в отсеках обеспечивается силой натяжения пружины: $p_1 = p_2 + \frac{k\Delta x}{S}$. С другой стороны, растяжение пружины $\Delta x$ связано с увеличением объема отсека с пружиной на величину $\Delta x = \frac{V_0}{S}$. Преобразовав записанные уравнения, найдем ответ:
+          <div class="math-scroll">$$T = 2T_0\left(\frac{V - V_0}{V - 2V_0} + \frac{kV_0}{p_0 S^2}\right) = 735\text{ К}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 34 -->
+    <div class="task-card" id="task-34">
+      <div class="task-header"><span class="task-badge">Задача 34</span></div>
+      <div class="task-text">Тонкостенный стакан массой $m = 50\text{ г}$ ставят вверх дном на поверхность воды и медленно погружают так, что он все время остается в вертикальном положении. Высота стакана $h = 10\text{ см}$, площадь его дна $S = 20\text{ см}^2$. Атмосферное давление $p_0 = 0,1\text{ МПа}$, плотность воды $\rho = 1,0\text{ }\frac{\text{г}}{\text{см}^3}$. Если температура воздуха $t_1 = 29\text{ }^\circ\text{C}$, а температура воды $t_2 = 7\text{ }^\circ\text{C}$, то глубина $H$, отсчитываемая от поверхности воды до уровня воды в стакане, на которую нужно опустить стакан, чтобы он утонул, равна ... м.</div>
+      <div class="calc-row">
+        <label>Введите глубину в метрах ($\text{м}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-34">
+          <button class="btn-check" onclick="validateCalculation(34)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-34"></div>
+      <button class="btn-solution-toggle" id="btn-sol-34" onclick="toggleSolution(34)">Показать Решение</button>
+      <div class="solution-box" id="sol-34">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Стакан начнет тонуть, когда его средняя плотность $\langle\rho_{\text{ст}}\rangle$ (стекла и воздуха в нем) станет равной плотности воды. Объем стакана с воздухом практически равен объему заключенного в нем воздуха (объемом стекла пренебрегаем), а масса стакана практически равна массе стекла (массой воздуха пренебрегаем): $\langle\rho_{\text{ст}}\rangle = \rho = \frac{m}{V_2}$.<br><br>
+          Запишем уравнение Клапейрона — Менделеева для воздуха в стакане до погружения в воду: $p_0 V_1 = \nu RT_1$, или $p_0 Sh = \nu RT_1$, и после погружения: $(p_0 + \rho gH)V_2 = \nu RT_2$, или $(p_0 + \rho gH)\frac{m}{\rho} = \nu RT_2$. Решая совместно полученные уравнения, найдем ответ:
+          <div class="math-scroll">$$H = \frac{p_0}{\rho g}\left(\frac{\rho ShT_2}{T_1 m} - 1\right) = 27\text{ м}.$$</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function initMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    const testAnswers = {
+      1: 1,
+      2: 3,
+      3: 3,
+      4: 5,
+      5: 1,
+      6: 2,
+      7: 4,
+      8: 4,
+      9: 3,
+      10: 3,
+      11: 5,
+      12: 4,
+      13: 3,
+      14: 2,
+      15: 3,
+      16: 2,
+      17: 1,
+      18: 3,
+      19: 4,
+      20: 2
+    };
+
+    const calcAnswers = {
+      21: [11],
+      22: [150],
+      23: [90],
+      24: [6],
+      25: [240],
+      26: [21],
+      27: [240],
+      28: [10],
+      29: [4],
+      30: [289],
+      31: [24],
+      32: [4],
+      33: [735],
+      34: [27]
+    };
+
+    function handleChoice(taskId, selectedVal, btnEl) {
+      const parent = btnEl.closest('.options-grid');
+      const allBtns = parent.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'incorrect');
+        b.disabled = true;
+      });
+
+      const correctVal = testAnswers[taskId];
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+
+      if (selectedVal === correctVal) {
+        btnEl.classList.add('correct');
+        fb.textContent = 'Правильно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        btnEl.classList.add('incorrect');
+        allBtns[correctVal - 1].classList.add('correct');
+        fb.textContent = 'Неверно, попробуйте еще раз или изучите решение.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function parseVal(str) {
+      if (!str) return NaN;
+      let s = str.trim().toLowerCase();
+      s = s.replace(/,/g, '.');
+      s = s.replace(/·|\*|x|х/g, '*');
+      s = s.replace(/\s+/g, '');
+      s = s.replace(/10\^([+-]?\d+)/g, '1e$1');
+      if (s.includes('*')) {
+        let parts = s.split('*');
+        if (parts.length === 2) {
+          let a = parseFloat(parts[0]);
+          let b = parseFloat(parts[1]);
+          if (!isNaN(a) && !isNaN(b)) return a * b;
+        }
+      }
+      return parseFloat(s);
+    }
+
+    function validateCalculation(taskId) {
+      const inp = document.getElementById('inp-' + taskId);
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+      const targets = calcAnswers[taskId];
+      const val = parseVal(inp.value);
+
+      if (isNaN(val)) {
+        fb.textContent = 'Пожалуйста, введите числовое значение.';
+        fb.className = 'feedback-msg incorrect';
+        return;
+      }
+
+      let isCorrect = false;
+      for (let t of targets) {
+        let eps = Math.abs(t) * 0.03;
+        if (eps < 0.05 && Math.abs(t) > 1) eps = 0.05;
+        if (Math.abs(t) < 1e-10) eps = Math.abs(t) * 0.05;
+        if (Math.abs(val - t) <= eps) {
+          isCorrect = true;
+          break;
+        }
+      }
+
+      if (isCorrect) {
+        fb.textContent = 'Верно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        fb.textContent = 'Неверно. Проверьте расчеты.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function toggleSolution(taskId) {
+      const sol = document.getElementById('sol-' + taskId);
+      const btn = document.getElementById('btn-sol-' + taskId);
+      if (!sol) return;
+      const isHidden = sol.style.display === 'none' || !sol.style.display;
+      sol.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Скрыть Решение' : 'Показать Решение';
+      if (isHidden && window.renderMathInElement) {
+        renderMathInElement(sol, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  </script>
+</body>
+</html>
